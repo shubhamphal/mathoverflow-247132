@@ -1015,7 +1015,7 @@ private lemma wN {S : Type} [TpS S] [ChS E2 S] [IsManifold I2 ∞ S] (g : qB S) 
    have k:∀(n m:ℝ→S),n =ᶠ[𝓝 t] m →g.inner (n t) (mfderiv I1 I2 n t (1:ℝ))
      (mfderiv I1 I2 n t (1:ℝ)) =
     g.inner (m t) (mfderiv I1 I2 m t (1:ℝ)) (mfderiv I1 I2 m t (1:ℝ)):=fun n m he=>by
-    refine (congrArg (fun L=>g.inner (n t) (L 1) (L 1)) he.mfderiv_eq).trans ?_
+    refine (congrArg (fun L=>g.inner (n t) (L (1:ℝ)) (L (1:ℝ))) (he.mfderiv_eq (I:=I1))).trans ?_
     exact (fun {a b}(h:b=a) w=>(by cases h;rfl:_=g.inner b w w)) he.self_of_nhds.symm _
    exact cAg sqrt (k _ _ z)
  have x:(∫ t in (1/2:ℝ)..1,√(g.inner (zB b a t) (mfderiv I1 I2 (zB b a) t (1:ℝ))
@@ -1033,7 +1033,7 @@ private lemma wN {S : Type} [TpS S] [ChS E2 S] [IsManifold I2 ∞ S] (g : qB S) 
    have k:∀(n m:ℝ→S),n =ᶠ[𝓝 t] m →g.inner (n t) (mfderiv I1 I2 n t (1:ℝ))
      (mfderiv I1 I2 n t (1:ℝ)) =
     g.inner (m t) (mfderiv I1 I2 m t (1:ℝ)) (mfderiv I1 I2 m t (1:ℝ)):=fun n m he=>by
-    refine (congrArg (fun L=>g.inner (n t) (L 1) (L 1)) he.mfderiv_eq).trans ?_
+    refine (congrArg (fun L=>g.inner (n t) (L (1:ℝ)) (L (1:ℝ))) (he.mfderiv_eq (I:=I1))).trans ?_
     exact (fun {a b}(h:b=a) w=>(by cases h;rfl:_=g.inner b w w)) he.self_of_nhds.symm _
    exact cAg sqrt (k _ _ z)
  rw[y,x,wh g h₁ E r,wh g h₂ B q,
