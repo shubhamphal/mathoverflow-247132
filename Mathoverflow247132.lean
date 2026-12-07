@@ -1015,7 +1015,7 @@ private lemma wN {S : Type} [TpS S] [ChS E2 S] [IsManifold I2 ∞ S] (g : qB S) 
    have k:∀(n m:ℝ→S),n =ᶠ[𝓝 t] m →g.inner (n t) (mfderiv I1 I2 n t (1:ℝ))
      (mfderiv I1 I2 n t (1:ℝ)) =
     g.inner (m t) (mfderiv I1 I2 m t (1:ℝ)) (mfderiv I1 I2 m t (1:ℝ)):=fun n m he=>by
-    have M:n t=m t:=he.self_of_nhds;rw[he.mfderiv_eq];simp only[ContinuousLinearMap.comp_apply]
+    have M:n t=m t:=he.self_of_nhds;rw[he.mfderiv_eq]
     generalize mfderiv I1 I2 m t (1:ℝ)=w;revert w;rw[M];intro;simp
    exact cAg sqrt (k _ _ z)
  have x:(∫ t in (1/2:ℝ)..1,√(g.inner (zB b a t) (mfderiv I1 I2 (zB b a) t (1:ℝ))
@@ -1033,7 +1033,7 @@ private lemma wN {S : Type} [TpS S] [ChS E2 S] [IsManifold I2 ∞ S] (g : qB S) 
    have k:∀(n m:ℝ→S),n =ᶠ[𝓝 t] m →g.inner (n t) (mfderiv I1 I2 n t (1:ℝ))
      (mfderiv I1 I2 n t (1:ℝ)) =
     g.inner (m t) (mfderiv I1 I2 m t (1:ℝ)) (mfderiv I1 I2 m t (1:ℝ)):=fun n m he=>by
-    have M:n t=m t:=he.self_of_nhds;rw[he.mfderiv_eq];simp only[ContinuousLinearMap.comp_apply]
+    have M:n t=m t:=he.self_of_nhds;rw[he.mfderiv_eq]
     generalize mfderiv I1 I2 m t (1:ℝ)=w;revert w;rw[M];intro;simp
    exact cAg sqrt (k _ _ z)
  rw[y,x,wh g h₁ E r,wh g h₂ B q,
