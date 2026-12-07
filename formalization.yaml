@@ -1,0 +1,278 @@
+version: "v0.4"
+
+project:
+  name: mathoverflow-247132
+  description: >-
+    Lean 4 formalization resolving MathOverflow question 247132 (posed by
+    Clem.) in the negative for both Teichmueller space and moduli space:
+    uniform convergence of intrinsic Riemannian distance functions on a closed
+    connected oriented smooth surface does not imply convergence of the induced
+    conformal structures either in Teichmueller space or in moduli space.
+    Constructs explicit real-analytic trigonometric-polynomial periodic-sieve
+    metrics on the two-torus T^2 = R^2 / Z^2 and smooth collar-sieve metrics on
+    closed connected oriented smooth surfaces of every genus g >= 1 (with
+    H^1(Sigma_g; Z) = Z^(2g)) achieving uniform distance convergence with
+    rate 4 / (m + 5) and 4 / (m + 8) alongside universal moduli-space and
+    Teichmueller cusp escape. Computes the exact flat-torus Teichmueller
+    distance (1 / 2) d_H and vertical-ray moduli distance (1 / 2) log Lambda,
+    exhibits uniformly area-bounded counterexamples (1 <= Area(g_m) <= Lambda)
+    with full (1 / 2) log Lambda moduli-space jump for every Lambda > 1, and
+    proves matching area lower semicontinuity, the sharp (1 / 2) log Lambda
+    Teichmueller defect bound (so Area(g_m) -> Area(g_{tau_0}) restores
+    Teichmueller and moduli convergence on T^2), the uniformization-free
+    vertical-ray extremal-length characterization, and C^0 metric-tensor
+    continuity on arbitrary closed surfaces.
+  authors:
+    - Shubham Milind Phal
+    - Gemini (Google DeepMind)
+  license: Apache-2.0
+  responsible_maintainers:
+    - Shubham Milind Phal
+
+classification:
+  arxiv:
+    - math.DG
+    - math.GT
+    - math.CV
+  msc2020:
+    - "30C62"
+    - "30C75"
+    - "30F60"
+    - "53C20"
+    - "53C23"
+    - "57K20"
+
+sources:
+  - type: original-proof
+    title: "Uniform Convergence of Riemannian Distances and Conformal Structures on Closed Surfaces"
+    authors:
+      - Shubham Milind Phal
+      - Gemini (Google DeepMind)
+    location: "paper/mathoverflow_247132.pdf"
+    relationship: other
+    note: >-
+      Companion mathematical exposition bundled at
+      paper/mathoverflow_247132.tex and paper/mathoverflow_247132.pdf with
+      line-anchored correspondence to Mathoverflow247132.lean.
+    license: Apache-2.0
+    author_endorsement: participated
+  - type: forum
+    title: "Does uniform convergence of (Riemannian) distances implies convergence of conformal structures?"
+    authors:
+      - "Clem."
+    id: "https://mathoverflow.net/questions/247132"
+    location: "https://mathoverflow.net/questions/247132"
+    relationship: background
+    note: >-
+      MathOverflow question 247132 (asked August 9, 2016; edited August 9,
+      2016; identity-marking clarification noted by Jean Raimbault on September
+      2, 2016), asking whether uniform convergence of Riemannian distance
+      functions on a closed surface implies convergence of the induced
+      conformal structures in Teichmueller space, or at least in moduli space.
+    license: CC-BY-SA-4.0
+    author_endorsement: not-contacted
+
+status:
+  scope: complete
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - Gemini
+      framework: Google DeepMind multi-agent proving harness
+      tool_setup: >-
+        Gemini multi-agent system performing proof construction, Lean 4
+        formalization against Mathlib, kernel and axiom verification,
+        comparator checking, and AMS paper preparation.
+
+fidelity:
+  divergences: ""
+
+review:
+  status: self-assessed
+  reviewers:
+    - Shubham Milind Phal
+  notes: >-
+    Verified with zero sorry declarations, strict Mathlib standard linter
+    cleanliness, standard Lean axioms only (propext, Classical.choice,
+    Quot.sound), and independent comparator verification of all 17 exported
+    theorems against Challenge.lean.
+
+alignment:
+  namespace: Mathoverflow247132
+  entrypoints:
+    - Mathoverflow247132.lean
+    - Challenge.lean
+    - Solution.lean
+  definitions:
+    - lean: Mathoverflow247132.Plane
+      source: "paper/mathoverflow_247132.pdf (Section 2)"
+      note: "Mathoverflow247132.lean:L29. The two-dimensional Euclidean model space R^2 = EuclideanSpace Real (Fin 2)."
+    - lean: Mathoverflow247132.RiemannianMetric
+      source: "paper/mathoverflow_247132.pdf (Section 2)"
+      note: "Mathoverflow247132.lean:L33. Smooth Riemannian metric on a C^infty surface S: symmetric positive-definite tangent-space inner product with C^infty coordinate components on every atlas chart."
+    - lean: Mathoverflow247132.Orientation
+      source: "paper/mathoverflow_247132.pdf (Section 2)"
+      note: "Mathoverflow247132.lean:L47. Smooth orientation on a C^infty surface S given by a smooth nowhere-vanishing alternating 2-form on tangent spaces."
+    - lean: Mathoverflow247132.curveLength
+      source: "paper/mathoverflow_247132.pdf (Section 2, Equation (3))"
+      note: "Mathoverflow247132.lean:L61. Riemannian curve length int_0^1 sqrt(g(gamma'(t), gamma'(t))) dt on [0, 1]."
+    - lean: Mathoverflow247132.riemannianDist
+      source: "paper/mathoverflow_247132.pdf (Section 2, Equation (3))"
+      note: "Mathoverflow247132.lean:L71. Intrinsic Riemannian distance d_g(p, q) as the infimum of g-lengths of smooth curves joining p to q."
+    - lean: Mathoverflow247132.IsOrientationPreserving
+      source: "paper/mathoverflow_247132.pdf (Section 2)"
+      note: "Mathoverflow247132.lean:L77. Predicate that a C^infty diffeomorphism of S preserves the orientation."
+    - lean: Mathoverflow247132.IsSmoothlyIsotopicToId
+      source: "paper/mathoverflow_247132.pdf (Section 2)"
+      note: "Mathoverflow247132.lean:L84. Membership in the identity component Diff_0(S) via a jointly smooth path of diffeomorphisms from id_S to phi."
+    - lean: Mathoverflow247132.IsQuasiconformal
+      source: "paper/mathoverflow_247132.pdf (Section 2, Equation (4))"
+      note: "Mathoverflow247132.lean:L93. Pointwise sharp K-quasiconformality (K >= 1) of a smooth diffeomorphism from (S, g_1) to (S, g_2) on g_1-orthonormal frames."
+    - lean: Mathoverflow247132.teichmullerDist
+      source: "paper/mathoverflow_247132.pdf (Section 2, Equation (5))"
+      note: "Mathoverflow247132.lean:L107. Teichmueller pseudometric (1 / 2) inf log K over orientation-preserving K-quasiconformal diffeomorphisms smoothly isotopic to id_S."
+    - lean: Mathoverflow247132.moduliDist
+      source: "paper/mathoverflow_247132.pdf (Section 2, Equation (5))"
+      note: "Mathoverflow247132.lean:L116. Moduli-space pseudometric (1 / 2) inf log K over all orientation-preserving K-quasiconformal diffeomorphisms of S."
+    - lean: Mathoverflow247132.TeichmullerContinuity
+      source: "paper/mathoverflow_247132.pdf (Section 1; Section 6)"
+      note: "Mathoverflow247132.lean:L124. Primary continuity statement asserting that uniform convergence d_{g_m} -> d_g on every closed connected oriented smooth surface implies teichmullerDist ori g_m g -> 0."
+    - lean: Mathoverflow247132.ModuliContinuity
+      source: "paper/mathoverflow_247132.pdf (Section 1; Section 6)"
+      note: "Mathoverflow247132.lean:L137. Secondary continuity statement asserting that uniform convergence d_{g_m} -> d_g on every closed connected oriented smooth surface implies moduliDist ori g_m g -> 0."
+    - lean: Mathoverflow247132.IsConformalMetric
+      source: "paper/mathoverflow_247132.pdf (Section 1; Section 5)"
+      note: "Mathoverflow247132.lean:L149. Pointwise smooth conformal equivalence h = f^2 g with strictly positive C^infty factor f."
+    - lean: Mathoverflow247132.Circle
+      source: "paper/mathoverflow_247132.pdf (Section 4.2)"
+      note: "Mathoverflow247132.lean:L155. Additive circle R / Z = AddCircle 1."
+    - lean: Mathoverflow247132.nullHomotopicSubgroup
+      source: "paper/mathoverflow_247132.pdf (Section 4.2)"
+      note: "Mathoverflow247132.lean:L159. Additive subgroup of continuous maps S -> R / Z admitting a global continuous real lift."
+    - lean: Mathoverflow247132.FirstCohomology
+      source: "paper/mathoverflow_247132.pdf (Section 4.2)"
+      note: "Mathoverflow247132.lean:L170. First integral cohomology group H^1(S; Z) realized as C(S, R / Z) modulo null-homotopic maps."
+    - lean: Mathoverflow247132.planeVec
+      source: "paper/mathoverflow_247132.pdf (Section 2; Section 6)"
+      note: "Mathoverflow247132.lean:L174. Planar vector constructor (x, y) in Plane."
+    - lean: Mathoverflow247132.planeLatticeSetoid
+      source: "paper/mathoverflow_247132.pdf (Section 3)"
+      note: "Mathoverflow247132.lean:L179. Integer-lattice translation equivalence relation on R^2."
+    - lean: Mathoverflow247132.TwoTorus
+      source: "paper/mathoverflow_247132.pdf (Section 3)"
+      note: "Mathoverflow247132.lean:L195. Standard two-torus T^2 = R^2 / Z^2."
+    - lean: Mathoverflow247132.torusProj
+      source: "paper/mathoverflow_247132.pdf (Section 3)"
+      note: "Mathoverflow247132.lean:L198. Universal covering quotient projection R^2 -> T^2."
+    - lean: Mathoverflow247132.hyperbolicArg
+      source: "paper/mathoverflow_247132.pdf (Section 1, Equation (1))"
+      note: "Mathoverflow247132.lean:L202. Hyperbolic cosine argument ((Re tau_1 - Re tau_2)^2 + (Im tau_1)^2 + (Im tau_2)^2) / (2 Im tau_1 Im tau_2) on the upper half-plane."
+    - lean: Mathoverflow247132.hyperbolicDist
+      source: "paper/mathoverflow_247132.pdf (Section 1, Equation (1))"
+      note: "Mathoverflow247132.lean:L207. Poincare hyperbolic distance d_H(tau_1, tau_2) = arcosh(hyperbolicArg tau_1 tau_2) of curvature -1 on H."
+    - lean: Mathoverflow247132.torusArea
+      source: "paper/mathoverflow_247132.pdf (Section 2; Section 5)"
+      note: "Mathoverflow247132.lean:L211. Riemannian area of (T^2, g) obtained by integrating sqrt(E G - F^2) over [0, 1]^2."
+    - lean: Mathoverflow247132.torusHomologySystole
+      source: "paper/mathoverflow_247132.pdf (Section 1; Section 5.1)"
+      note: "Mathoverflow247132.lean:L222. Homological length infimum sys_g(a, b) over smooth curves on R^2 of integer period (a, b)."
+    - lean: Mathoverflow247132.torusHomologyExtremalLength
+      source: "paper/mathoverflow_247132.pdf (Section 1; Section 5.1)"
+      note: "Mathoverflow247132.lean:L229. Ahlfors-Beurling homological extremal length Ext_g(a, b) = sup_{h conformal to g} sys_h(a, b)^2 / Area(h)."
+    - lean: Mathoverflow247132.IsTorusBallChart
+      source: "paper/mathoverflow_247132.pdf (Section 3)"
+      note: "Mathoverflow247132.lean:L236. Local inverse covering chart condition on radius-1/4 Euclidean balls for T^2."
+    - lean: Mathoverflow247132.TorusGeometry
+      source: "paper/mathoverflow_247132.pdf (Section 3; Section 5.1)"
+      note: "Mathoverflow247132.lean:L245. Smooth covering atlas, standard orientation, and upper-half-plane marked flat metric family g_tau on T^2."
+  statements:
+    - lean: Mathoverflow247132.riemannianDist_metric
+      source: "paper/mathoverflow_247132.pdf (Proposition 2.1; Section 2)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow247132.lean:L8196. Intrinsic Riemannian distance d_g is a globally bounded metric on every closed connected Hausdorff smooth surface."
+    - lean: Mathoverflow247132.teichmullerDist_pseudometric
+      source: "paper/mathoverflow_247132.pdf (Proposition 2.2; Section 2)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow247132.lean:L8209. Finite pseudometric axioms (identity, nonnegativity, symmetry, triangle inequality) for teichmullerDist on every compact oriented smooth surface."
+    - lean: Mathoverflow247132.moduliDist_pseudometric
+      source: "paper/mathoverflow_247132.pdf (Proposition 2.2; Section 2)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow247132.lean:L8220. Finite pseudometric axioms for moduliDist on every compact oriented smooth surface."
+    - lean: Mathoverflow247132.moduliDist_le_teichmullerDist
+      source: "paper/mathoverflow_247132.pdf (Proposition 2.2; Section 2)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow247132.lean:L8231. Dominance moduliDist ori g_1 g_2 <= teichmullerDist ori g_1 g_2 on every nonempty compact oriented smooth surface."
+    - lean: Mathoverflow247132.teichmuller_continuous_of_metric_uniform
+      source: "paper/mathoverflow_247132.pdf (Theorem 1.7; Section 2)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow247132.lean:L8241. Pointwise C^0 metric-tensor convergence implies uniform distance convergence together with convergence in both Teichmueller space and moduli space."
+    - lean: Mathoverflow247132.exists_torusGeometry
+      source: "paper/mathoverflow_247132.pdf (Section 3; Section 4.2)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow247132.lean:L8255. Compact connected Hausdorff C^infty surface structure, TorusGeometry package, and H^1(T^2; Z) = Z^2 isomorphism for TwoTorus."
+    - lean: Mathoverflow247132.torus_analytic_sieve_cusp_escape
+      source: "paper/mathoverflow_247132.pdf (Theorem 1.1; Section 3)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow247132.lean:L8269. Real-analytic trigonometric-polynomial periodic-sieve metrics on T^2 with 0 <= d_{g_m} - d_{g_i} <= 4 / (m + 5) and universal moduli and Teichmueller divergence to +infinity."
+    - lean: Mathoverflow247132.all_genus_moduli_cusp_escape
+      source: "paper/mathoverflow_247132.pdf (Theorem 1.2, Propositions 4.1 and 4.2; Section 4)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow247132.lean:L8303. Closed connected oriented smooth surfaces Sigma_g of every genus g >= 1 with H^1(Sigma_g; Z) = Z^(2g), pairwise non-homeomorphism, and smooth metrics g_m satisfying 0 <= d_{g_m} - d_{g_0} <= 4 / (m + 8) with universal moduli and Teichmueller cusp escape."
+    - lean: Mathoverflow247132.not_teichmuller_continuity
+      source: "paper/mathoverflow_247132.pdf (Theorem 1.2; Section 4.3)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow247132.lean:L8334. Disproof of the primary Teichmueller-space continuity proposition TeichmullerContinuity."
+    - lean: Mathoverflow247132.not_moduli_continuity
+      source: "paper/mathoverflow_247132.pdf (Theorem 1.2; Section 4.3)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow247132.lean:L8340. Disproof of the secondary moduli-space continuity proposition ModuliContinuity."
+    - lean: Mathoverflow247132.mathoverflow_247132
+      source: "paper/mathoverflow_247132.pdf (Theorem 1.2; Section 4.3)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow247132.lean:L8347. Combined negative resolution of MathOverflow 247132: not (TeichmullerContinuity or ModuliContinuity)."
+    - lean: Mathoverflow247132.torus_teichmullerDist_flat
+      source: "paper/mathoverflow_247132.pdf (Theorem 1.3; Section 5.1)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow247132.lean:L8352. Exact flat-torus Teichmueller distance identity teichmullerDist ori g_{tau_1} g_{tau_2} = (1 / 2) d_H(tau_1, tau_2) on H."
+    - lean: Mathoverflow247132.torus_moduliDist_vertical_ray
+      source: "paper/mathoverflow_247132.pdf (Theorem 1.3; Section 5.1)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow247132.lean:L8361. Exact vertical-ray moduli-space distance identity moduliDist ori g_{i / Lambda} g_i = (1 / 2) log Lambda for all Lambda >= 1."
+    - lean: Mathoverflow247132.torus_bounded_area_disproof
+      source: "paper/mathoverflow_247132.pdf (Theorem 1.4; Section 5.2)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow247132.lean:L8374. Sharp uniformly area-bounded counterexamples on T^2 for every Lambda > 1 with 0 <= d_{g_m} - d_{g_i} <= 3 / (m + 5), 1 <= Area(g_m) <= Lambda, Area(g_m) -> Lambda, Ext_{g_m}(a, b) -> Lambda a^2 + b^2 / Lambda, and liminf moduliDist >= (1 / 2) log Lambda > 0."
+    - lean: Mathoverflow247132.torus_area_lsc_and_teichmuller_bound
+      source: "paper/mathoverflow_247132.pdf (Theorem 1.5; Section 5.3)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow247132.lean:L8407. Area lower semicontinuity liminf Area(g_m) >= Area(g_{tau_0}), sharp Teichmueller defect bound limsup d_T(g_m, g_{tau_0}) <= (1 / 2) log Lambda, and restoration of Teichmueller, moduli, and parameter convergence when Area(g_m) -> Area(g_{tau_0})."
+    - lean: Mathoverflow247132.torus_extremalLength_limit_necessary
+      source: "paper/mathoverflow_247132.pdf (Theorem 1.6(a); Section 5.3)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow247132.lean:L8436. Uniformization-free necessity 1 <= Lambda and d_H(tau, tau_0) <= log Lambda for any flat-torus extremal-length spectrum limit under uniform distance convergence and asymptotic area ratio Lambda."
+    - lean: Mathoverflow247132.torus_vertical_ray_achievable_iff
+      source: "paper/mathoverflow_247132.pdf (Theorem 1.6(b); Section 5.3)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow247132.lean:L8454. Uniformization-free necessary and sufficient condition 1 <= Lambda and d_H(i / s, i) <= log Lambda for achieving the extremal-length spectrum of g_{i / s} (s >= 1) as a limit under d_{g_m} -> d_{g_i} uniformly with asymptotic area bound Lambda."

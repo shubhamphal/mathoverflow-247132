@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow247132.riemannianDist_metric",
+    "Mathoverflow247132.teichmullerDist_pseudometric",
+    "Mathoverflow247132.moduliDist_pseudometric",
+    "Mathoverflow247132.moduliDist_le_teichmullerDist",
+    "Mathoverflow247132.teichmuller_continuous_of_metric_uniform",
+    "Mathoverflow247132.exists_torusGeometry",
+    "Mathoverflow247132.torus_analytic_sieve_cusp_escape",
+    "Mathoverflow247132.all_genus_moduli_cusp_escape",
+    "Mathoverflow247132.not_teichmuller_continuity",
+    "Mathoverflow247132.not_moduli_continuity",
+    "Mathoverflow247132.mathoverflow_247132",
+    "Mathoverflow247132.torus_teichmullerDist_flat",
+    "Mathoverflow247132.torus_moduliDist_vertical_ray",
+    "Mathoverflow247132.torus_bounded_area_disproof",
+    "Mathoverflow247132.torus_area_lsc_and_teichmuller_bound",
+    "Mathoverflow247132.torus_extremalLength_limit_necessary",
+    "Mathoverflow247132.torus_vertical_ray_achievable_iff"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
